@@ -21,11 +21,6 @@ def adder(a : int, b : int) -> int:
     """this tool will add two numbers, and return the total result."""
     return a + b
 
-# @tool
-# def adder(a: int, b: int) -> int:
-#     """把兩個整數相加，回傳總和。"""
-#     return a + b
-
 tools = [hemo_predictor_tool, adder]
 agent = create_react_agent(llm, tools)
 

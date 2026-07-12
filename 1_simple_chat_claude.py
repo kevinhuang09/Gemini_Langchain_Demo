@@ -11,7 +11,6 @@ WEBCHAT_ID = os.environ.get("MAIAGENT_WEBCHAT_ID")
 BASE = "https://api.maiagent.ai"
 H = {"Authorization": f"Api-Key {API_KEY}", "Content-Type": "application/json"}
 
-
 def create_conversation():
     print("① 建立對話...")
     r = requests.post(f"{BASE}/api/v1/conversations/", headers=H,
@@ -46,11 +45,10 @@ def wait_for_reply(cid, my_id, max_tries=20, interval=3):
 
 def main():
     cid = create_conversation()
-    mid = send_message(cid, "用一句話解釋什麼是胜肽（peptide）")
+    mid = send_message(cid, "用一句話解釋什麼是胜肽（peptide），用繁體中文回答")
     reply = wait_for_reply(cid, mid)
     print("\n\n=== AI 回答 ===")
     print(reply or "（超時，可調高 max_tries）")
-
 
 if __name__ == "__main__":
     main()

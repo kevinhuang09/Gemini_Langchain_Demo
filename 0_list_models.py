@@ -1,8 +1,6 @@
 """
-小工具：列出「你這把 API Key」目前實際可用的 Gemini 模型。
-以後再遇到 404 NOT_FOUND（模型被淘汰）時，先跑這支，
-就能知道現在該填哪個 model 名稱，不用猜。
-
+gemini更新很快速，常常找不到現有可用版本
+可跑這個程式碼，列出所有現有可用版本
 執行前：
   pip install google-genai
   設定 GOOGLE_API_KEY
