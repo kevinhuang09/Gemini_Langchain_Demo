@@ -5,16 +5,15 @@ gemini更新很快速，常常找不到現有可用版本
   pip install google-genai
   設定 GOOGLE_API_KEY
 """
-import os
 from google import genai
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
 gemini_api_key = os.environ.get("GEMINI_API_KEY")
+
 client = genai.Client(api_key = gemini_api_key)
 
-print("=== 你這把 API Key 目前可用、且支援 generateContent 的模型 ===\n")
+print(f"可以支援的模型清單")
 for m in client.models.list():
-    actions = getattr(m, "supported_actions", None) or []
-    if "generateContent" in actions:
-        print(" ", m.name)
+    print(m.name)
