@@ -31,9 +31,11 @@ Gemini_Langchain_Demo/
 
 ## 🚀 快速開始（4 步驟）
 
-### 步驟 1：安裝相依套件
+### 步驟 1：環境 & 安裝相依套件
 
 ```bash
+conda create -n gemini_langchain_env python=3.11.0
+conda activate gemini_langchain_env
 pip install -r requirements.txt
 ```
 
@@ -127,10 +129,6 @@ GOOGLE_API_KEY=...              GOOGLE_API_KEY            自動 or os.environ.g
 `1_simple_chat_gemini.py` 的精髓，就是把本地 Ollama 換成雲端 Gemini：
 
 ```python
-# 舊：本地 Ollama
-llm = ChatOllama(model="llama3.1:8b", ...)
-
-# 新：雲端 Gemini
 llm = ChatGoogleGenerativeAI(model="gemini-flash-latest", temperature=0)
 ```
 
